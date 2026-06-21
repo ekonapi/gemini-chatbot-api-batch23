@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gemini AI Chatbot</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="logo">FitBuddy</div>
+      <nav class="nav">
+        <a href="#features">Fitur</a>
+        <a href="#plans">Program</a>
+        <a href="#contact">Kontak</a>
+      </nav>
+    </header>
+
+    <main class="landing">
+      <section class="hero">
+        <h1>FitBuddy — Asisten Kebugaran Pribadi</h1>
+        <p>
+          Bimbingan latihan, nutrisi, dan motivasi yang dipersonalisasi oleh AI.
+        </p>
+        <div class="hero-cta">
+          <button id="start-chat" class="primary">Mulai Chat Sekarang</button>
+        </div>
+        <ul class="hero-features">
+          <li>Rencana latihan khusus</li>
+          <li>Rekomendasi nutrisi</li>
+          <li>Tips pemulihan & motivasi</li>
+        </ul>
+      </section>
+
+      <aside class="chat-panel">
+        <div class="chat-card">
+          <h2>Chat dengan FitBuddy</h2>
+          <div id="chat-box" class="chat-box"></div>
+          <form id="chat-form">
+            <input
+              type="text"
+              id="user-input"
+              placeholder="Ketik pesan Anda..."
+              autocomplete="off"
+              required
+            />
+            <button type="submit">Send</button>
+          </form>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="site-footer">
+      <p>© <span id="year"></span> FitBuddy — Dukung gaya hidup sehat.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+      // small inline helpers for the landing page
+      document.getElementById("year").textContent = new Date().getFullYear();
+      const startBtn = document.getElementById("start-chat");
+      if (startBtn) {
+        startBtn.addEventListener("click", () => {
+          const input = document.getElementById("user-input");
+          if (input) input.focus();
+          // scroll chat into view on small screens
+          const chatBox = document.getElementById("chat-box");
+          if (chatBox)
+            chatBox.scrollIntoView({ behavior: "smooth", block: "end" });
+        });
+      }
+    </script>
+  </body>
+</html>
